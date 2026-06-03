@@ -116,6 +116,18 @@ body{font-family:Arial,sans-serif;background:var(--bg);color:var(--black)}
 .pbox{background:var(--nudeL);border-radius:var(--r);padding:14px 20px;margin-bottom:24px;border-left:4px solid var(--gold)}
 .pbox-t{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--brown);margin-bottom:5px}
 .pbox-d{font-size:13px;color:#333;line-height:1.7}
+/* Histórico */
+.hist-item{background:var(--white);border-radius:var(--r);box-shadow:var(--sh);margin-bottom:12px;overflow:hidden;border-top:3px solid var(--nude)}
+.hist-header{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;cursor:pointer;background:#faf8f6;flex-wrap:wrap;gap:8px;font-size:12px;color:#333}
+.hist-header:hover{background:#f0ede9}
+.hist-label{font-weight:700;color:var(--brown)}
+.hist-meta{font-size:10px;color:#999}
+.hist-toggle{font-size:13px;color:var(--brown);font-weight:700;margin-left:auto}
+.hist-body{padding:0 0 4px}
+.hist-empty{color:#bbb;font-size:12px;padding:24px;text-align:center;background:var(--white);border-radius:var(--r);box-shadow:var(--sh)}
+.hist-actions{display:flex;justify-content:flex-end;padding:10px 18px 4px;gap:8px}
+.hist-del{background:none;border:1px solid #ddd;color:#aaa;font-size:10px;padding:3px 10px;border-radius:6px;cursor:pointer}
+.hist-del:hover{border-color:var(--warn);color:var(--warn)}
 </style>
 </head>
 <body>
@@ -128,29 +140,30 @@ body{font-family:Arial,sans-serif;background:var(--bg);color:var(--black)}
 </div>
 
 <div class="tabs">
-  <button class="tbtn active" onclick="showTab('midias',this)">📱 Mídias Sociais</button>
+  <button class="tbtn active" onclick="showTab('quinzena',this)">📅 Quinzena</button>
+  <button class="tbtn" onclick="showTab('midias',this)">📱 Mídias Sociais</button>
   <button class="tbtn" onclick="showTab('mkt',this)">✨ MKT Estratégico &amp; PR</button>
   <button class="tbtn" onclick="showTab('comercial',this)">💼 Comercial</button>
   <button class="tbtn" onclick="showTab('comunicacao',this)">💬 Comunicação</button>
 </div>
 
-<!-- MÍDIAS SOCIAIS -->
-<div id="tab-midias" class="tc active">
+<!-- QUINZENA -->
+<div id="tab-quinzena" class="tc active">
 <div class="tbox">
   <div class="thead">
     <div class="thead-l">📅 Acompanhamento da Quinzena Atual</div>
     <div class="thead-r">
       <label>1º post previsto:</label>
       <input type="date" id="fp" onchange="calcDates()">
-      <button onclick="clearTracker()" style="background:#333;border:1px solid #555;color:#aaa;padding:4px 10px;border-radius:6px;font-size:10px;cursor:pointer">Limpar</button>
+      <button onclick="clearTracker()" style="background:#333;border:1px solid #555;color:#aaa;padding:4px 10px;border-radius:6px;font-size:10px;cursor:pointer">Finalizar Quinzena</button>
     </div>
   </div>
   <table class="ttbl">
     <thead><tr><th>Etapa</th><th>Responsável</th><th>Data Prevista</th><th>Data Real</th><th>Status</th><th>Obs.</th></tr></thead>
     <tbody>
       <tr><td><span class="tstep">1. Briefing da Quinzena</span></td><td style="font-size:11px;color:#555">Milena → Alexya</td><td><input type="date" class="tdi" id="p1" onchange="save()"></td><td><input type="date" class="tdi" id="r1" onchange="save()"></td><td><button class="ts sp" id="s1" onclick="cycleStatus(1)">— Pendente</button></td><td><input class="tobs" id="o1" type="text" placeholder="obs..." onchange="save()"></td></tr>
-      <tr><td><span class="tstep">2. Produção de Copy</span></td><td style="font-size:11px;color:#555">Rafa / Ana (Agência)</td><td><input type="date" class="tdi" id="p2" onchange="save()"></td><td><input type="date" class="tdi" id="r2" onchange="save()"></td><td><button class="ts sp" id="s2" onclick="cycleStatus(2)">— Pendente</button></td><td><input class="tobs" id="o2" type="text" placeholder="obs..." onchange="save()"></td></tr>
-      <tr><td><span class="tstep">3. Envio de Assets (Plié)</span></td><td style="font-size:11px;color:#555">Giovana → Carolzinha</td><td><input type="date" class="tdi" id="p3" onchange="save()"></td><td><input type="date" class="tdi" id="r3" onchange="save()"></td><td><button class="ts sp" id="s3" onclick="cycleStatus(3)">— Pendente</button></td><td><input class="tobs" id="o3" type="text" placeholder="obs..." onchange="save()"></td></tr>
+      <tr><td><span class="tstep">2. Envio de Assets (Plié)</span></td><td style="font-size:11px;color:#555">Giovana → Carolzinha</td><td><input type="date" class="tdi" id="p2" onchange="save()"></td><td><input type="date" class="tdi" id="r2" onchange="save()"></td><td><button class="ts sp" id="s2" onclick="cycleStatus(2)">— Pendente</button></td><td><input class="tobs" id="o2" type="text" placeholder="obs..." onchange="save()"></td></tr>
+      <tr><td><span class="tstep">3. Produção de Copy</span></td><td style="font-size:11px;color:#555">Rafa / Ana (Agência)</td><td><input type="date" class="tdi" id="p3" onchange="save()"></td><td><input type="date" class="tdi" id="r3" onchange="save()"></td><td><button class="ts sp" id="s3" onclick="cycleStatus(3)">— Pendente</button></td><td><input class="tobs" id="o3" type="text" placeholder="obs..." onchange="save()"></td></tr>
       <tr><td><span class="tstep">4. Produção de Artes</span></td><td style="font-size:11px;color:#555">Carolzinha (Agência)</td><td><input type="date" class="tdi" id="p4" onchange="save()"></td><td><input type="date" class="tdi" id="r4" onchange="save()"></td><td><button class="ts sp" id="s4" onclick="cycleStatus(4)">— Pendente</button></td><td><input class="tobs" id="o4" type="text" placeholder="obs..." onchange="save()"></td></tr>
       <tr><td><span class="tstep">5. Link Drive → Plié</span></td><td style="font-size:11px;color:#555">Alexya → Milena</td><td><input type="date" class="tdi" id="p5" onchange="save()"></td><td><input type="date" class="tdi" id="r5" onchange="save()"></td><td><button class="ts sp" id="s5" onclick="cycleStatus(5)">— Pendente</button></td><td><input class="tobs" id="o5" type="text" placeholder="obs..." onchange="save()"></td></tr>
       <tr><td><span class="tstep">6. Aprovação da Prog.</span></td><td style="font-size:11px;color:#555">Milena / Ana / Helo</td><td><input type="date" class="tdi" id="p6" onchange="save()"></td><td><input type="date" class="tdi" id="r6" onchange="save()"></td><td><button class="ts sp" id="s6" onclick="cycleStatus(6)">— Pendente</button></td><td><input class="tobs" id="o6" type="text" placeholder="obs..." onchange="save()"></td></tr>
@@ -160,6 +173,13 @@ body{font-family:Arial,sans-serif;background:var(--bg);color:var(--black)}
     </tbody>
   </table>
 </div>
+
+<div class="sec">📚 Histórico de Quinzenas</div>
+<div id="historico-list"></div>
+</div>
+
+<!-- MÍDIAS SOCIAIS -->
+<div id="tab-midias" class="tc">
 <div class="sec">Fluxo Quinzenal — Mídias Sociais</div>
 <div class="pbox"><div class="pbox-t">🔑 Canal Principal</div><div class="pbox-d" contenteditable>Toda comunicação flui entre <strong>Alexya (Agência)</strong> ↔ <strong>Milena (Plié)</strong>. O time interno da agência entrega para Alexya; o time interno da Plié entrega para Milena. Outros heads são plugados quando o assunto é de sua área.</div></div>
 <div class="flow">
@@ -168,16 +188,16 @@ body{font-family:Arial,sans-serif;background:var(--bg);color:var(--black)}
   <div class="fdesc" contenteditable><strong>Milena</strong> envia o briefing quinzenal para <strong>Alexya</strong>: calendário de posts, campanhas, lançamentos e prioridades. O time Ana/Helo/Giovana consolida e passa para Milena, que repassa para Alexya. Quanto mais cedo, mais folgado o prazo de produção.</div>
   <div class="fmeta"><div class="mi">👤 <span contenteditable>Milena → Alexya</span></div><div class="mi"><span class="tag-canal">WhatsApp Estratégico</span></div></div></div></div>
 
-  <div class="fstep"><div class="fcon"><div class="fnum">2</div><div class="fline"></div></div>
-  <div class="fcard"><div class="fhead"><div class="ftitle" contenteditable>✍️ Produção de Copy — 3 dias</div><div class="badges"><span class="badge ba">Agência</span></div></div>
-  <div class="fdesc" contenteditable><strong>Alexya</strong> direciona para <strong>Rafa</strong>, que orienta <strong>Ana</strong> na produção dos textos de legenda, CTAs e roteiros de stories. Prazo interno: <strong>3 dias úteis</strong>.</div>
-  <div class="fmeta"><div class="mi">👤 <span contenteditable>Alexya → Rafa → Ana</span></div><div class="mi"><span class="tag-canal">Interno Agência</span></div></div></div></div>
-
-  <div class="fstep"><div class="fcon"><div class="fnum w">3</div><div class="fline"></div></div>
+  <div class="fstep"><div class="fcon"><div class="fnum w">2</div><div class="fline"></div></div>
   <div class="fcard w"><div class="fhead"><div class="ftitle" contenteditable>📸 Envio de Assets</div><div class="badges"><span class="badge bp">Plié</span><span class="badge bw">⚠️ Gargalo</span></div></div>
   <div class="fdesc" contenteditable><strong>Giovana</strong> envia os assets visuais (fotos, vídeos, artes em IA) para <strong>Carolzinha</strong>. Os assets devem chegar junto com ou logo após o briefing — o prazo de 3 dias da designer começa no recebimento.</div>
   <div class="fmeta"><div class="mi">👤 <span contenteditable>Giovana (Plié) → Carolzinha</span></div><div class="mi"><span class="tag-canal">Google Drive</span></div></div>
   <div class="wbox">⛔ SEM ASSETS = SEM ARTES. Envio é responsabilidade da Plié.</div></div></div>
+
+  <div class="fstep"><div class="fcon"><div class="fnum">3</div><div class="fline"></div></div>
+  <div class="fcard"><div class="fhead"><div class="ftitle" contenteditable>✍️ Produção de Copy — 3 dias</div><div class="badges"><span class="badge ba">Agência</span></div></div>
+  <div class="fdesc" contenteditable><strong>Alexya</strong> direciona para <strong>Rafa</strong>, que orienta <strong>Ana</strong> na produção dos textos de legenda, CTAs e roteiros de stories. Prazo interno: <strong>3 dias úteis</strong>.</div>
+  <div class="fmeta"><div class="mi">👤 <span contenteditable>Alexya → Rafa → Ana</span></div><div class="mi"><span class="tag-canal">Interno Agência</span></div></div></div></div>
 
   <div class="fstep"><div class="fcon"><div class="fnum">4</div><div class="fline"></div></div>
   <div class="fcard"><div class="fhead"><div class="ftitle" contenteditable>🎨 Produção de Artes — 3 dias</div><div class="badges"><span class="badge ba">Agência</span></div></div>
@@ -401,6 +421,8 @@ body{font-family:Arial,sans-serif;background:var(--bg);color:var(--black)}
 
 <script>
 const CANAIS=['Google Drive','Trello','WhatsApp Estratégico','WhatsApp Operacional','WhatsApp Trade (Plié interno)','MLabs','Sprout','Email','Instagram','TikTok','Adobe / Canva / CapCut','Apresentação / Slides','Interno Agência','Reunião / Google Meet'];
+const STEPS_LABEL=['Briefing da Quinzena','Envio de Assets (Plié)','Produção de Copy','Produção de Artes','Link Drive → Plié','Aprovação da Prog.','Ajustes (se houver)','Trade recebe link','Agendamento MLabs'];
+
 function showTab(id,btn){document.querySelectorAll('.tc').forEach(e=>e.classList.remove('active'));document.querySelectorAll('.tbtn').forEach(e=>e.classList.remove('active'));document.getElementById('tab-'+id).classList.add('active');btn.classList.add('active');}
 function initSelects(){document.querySelectorAll('.tag-canal').forEach(span=>{const cur=span.textContent.trim();const sel=document.createElement('select');sel.className='tag-select';CANAIS.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;if(c===cur)o.selected=true;sel.appendChild(o);});sel.addEventListener('change',saveAll);span.parentNode.replaceChild(sel,span);});}
 const SC=[['sp','— Pendente'],['sr','⚙️ Em Andamento'],['sw','⏳ Aguardando'],['sd','✅ Concluído']];
@@ -411,11 +433,70 @@ function fmt(d){return d.toISOString().split('T')[0];}
 function calcDates(){const fp=document.getElementById('fp').value;if(!fp)return;const f=new Date(fp+'T12:00:00');const d5=subBD(f,4);const d4s=subBD(d5,3);const d3=subBD(d4s,1);const d2=subBD(d4s,1);const d1=subBD(d2,1);const d6=addBD(d5,1);const d7=addBD(d6,1);const d8=addBD(d6,0);const d9=addBD(d8,1);[d1,d2,d3,d4s,d5,d6,d7,d8,d9].forEach((dt,i)=>{const el=document.getElementById('p'+(i+1));if(el&&!el.value)el.value=fmt(dt);});save();}
 function save(){const d={fp:document.getElementById('fp').value};for(let i=1;i<=9;i++){const p=document.getElementById('p'+i),r=document.getElementById('r'+i),o=document.getElementById('o'+i),s=document.getElementById('s'+i);d['t'+i]={p:p?p.value:'',r:r?r.value:'',o:o?o.value:'',sc:s?s.className:'',st:s?s.textContent:''};}localStorage.setItem('plie_tr',JSON.stringify(d));}
 function loadTracker(){const raw=localStorage.getItem('plie_tr');if(!raw)return;try{const d=JSON.parse(raw);if(d.fp)document.getElementById('fp').value=d.fp;for(let i=1;i<=9;i++){if(!d['t'+i])continue;const p=document.getElementById('p'+i),r=document.getElementById('r'+i),o=document.getElementById('o'+i),s=document.getElementById('s'+i);if(p)p.value=d['t'+i].p||'';if(r)r.value=d['t'+i].r||'';if(o)o.value=d['t'+i].o||'';if(s&&d['t'+i].sc){s.className=d['t'+i].sc;s.textContent=d['t'+i].st||'— Pendente';}}}catch(e){}}
-function clearTracker(){if(!confirm('Limpar dados da quinzena atual?'))return;for(let i=1;i<=9;i++){const p=document.getElementById('p'+i),r=document.getElementById('r'+i),o=document.getElementById('o'+i),s=document.getElementById('s'+i);if(p)p.value='';if(r)r.value='';if(o)o.value='';if(s){s.className='ts sp';s.textContent='— Pendente';}}document.getElementById('fp').value='';localStorage.removeItem('plie_tr');}
+
+function saveToHistorico(){
+  const raw=localStorage.getItem('plie_tr');
+  if(!raw)return;
+  try{
+    const d=JSON.parse(raw);
+    if(!d.fp)return;
+    const hist=JSON.parse(localStorage.getItem('plie_hist')||'[]');
+    hist.unshift({...d,savedAt:new Date().toISOString()});
+    if(hist.length>30)hist.splice(30);
+    localStorage.setItem('plie_hist',JSON.stringify(hist));
+  }catch(e){}
+}
+
+function renderHistorico(){
+  const container=document.getElementById('historico-list');
+  if(!container)return;
+  const hist=JSON.parse(localStorage.getItem('plie_hist')||'[]');
+  if(hist.length===0){container.innerHTML='<div class="hist-empty">Nenhuma quinzena finalizada ainda.<br><span style="font-size:11px">Ao clicar em "Finalizar Quinzena", os dados serão salvos aqui.</span></div>';return;}
+  container.innerHTML=hist.map((h,idx)=>{
+    const fp=h.fp?new Date(h.fp+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'}):'—';
+    const savedAt=h.savedAt?new Date(h.savedAt).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'}):'';
+    const concluidos=Array.from({length:9},(_,i)=>h['t'+(i+1)]).filter(t=>t&&t.sc&&t.sc.includes('sd')).length;
+    const rows=Array.from({length:9},(_,i)=>{
+      const t=h['t'+(i+1)];if(!t)return '';
+      const p=t.p?new Date(t.p+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):'—';
+      const r=t.r?new Date(t.r+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):'—';
+      const st=t.st||'— Pendente';
+      const stColor=t.sc&&t.sc.includes('sd')?'#2E7D32':t.sc&&t.sc.includes('sr')?'#E65100':t.sc&&t.sc.includes('sw')?'#F57F17':'#888';
+      return `<tr><td style="font-size:11px;font-weight:700;color:var(--brown);white-space:nowrap">${i+1}. ${STEPS_LABEL[i]}</td><td style="font-size:11px">${p}</td><td style="font-size:11px">${r}</td><td style="font-size:11px;color:${stColor};font-weight:600">${st}</td><td style="font-size:11px;color:#666;max-width:160px">${t.o||'—'}</td></tr>`;
+    }).join('');
+    return `<div class="hist-item"><div class="hist-header" onclick="toggleHist(${idx})"><span class="hist-label">📅 1º post: ${fp}</span><span style="font-size:10px;color:#999;margin-left:8px">✅ ${concluidos}/9 concluídos</span><span class="hist-meta" style="margin-left:auto;margin-right:12px">Finalizado em ${savedAt}</span><span class="hist-toggle" id="htog-${idx}">▼</span></div><div class="hist-body" id="hbody-${idx}" style="display:none"><div class="hist-actions"><button class="hist-del" onclick="deleteHist(${idx},event)">🗑 Excluir</button></div><div style="overflow-x:auto;padding:0 18px 14px"><table class="ttbl" style="margin:0"><thead><tr><th>Etapa</th><th>Previsto</th><th>Real</th><th>Status</th><th>Obs.</th></tr></thead><tbody>${rows}</tbody></table></div></div></div>`;
+  }).join('');
+}
+
+function toggleHist(idx){
+  const body=document.getElementById('hbody-'+idx);
+  const tog=document.getElementById('htog-'+idx);
+  if(body.style.display==='none'){body.style.display='block';tog.textContent='▲';}
+  else{body.style.display='none';tog.textContent='▼';}
+}
+
+function deleteHist(idx,e){
+  e.stopPropagation();
+  if(!confirm('Excluir este registro do histórico?'))return;
+  const hist=JSON.parse(localStorage.getItem('plie_hist')||'[]');
+  hist.splice(idx,1);
+  localStorage.setItem('plie_hist',JSON.stringify(hist));
+  renderHistorico();
+}
+
+function clearTracker(){
+  if(!confirm('Finalizar a quinzena atual?\n\nOs dados serão salvos no Histórico e o tracker será limpo para a próxima quinzena.'))return;
+  saveToHistorico();
+  for(let i=1;i<=9;i++){const p=document.getElementById('p'+i),r=document.getElementById('r'+i),o=document.getElementById('o'+i),s=document.getElementById('s'+i);if(p)p.value='';if(r)r.value='';if(o)o.value='';if(s){s.className='ts sp';s.textContent='— Pendente';}}
+  document.getElementById('fp').value='';
+  localStorage.removeItem('plie_tr');
+  renderHistorico();
+}
+
 function saveAll(){const sels={};document.querySelectorAll('.tag-select').forEach((s,i)=>{sels['s'+i]=s.value;});const txts={};document.querySelectorAll('[contenteditable]').forEach((e,i)=>{txts['t'+i]=e.innerHTML;});localStorage.setItem('plie_sel',JSON.stringify(sels));localStorage.setItem('plie_txt',JSON.stringify(txts));}
 function loadAll(){const sr=localStorage.getItem('plie_sel');const tr=localStorage.getItem('plie_txt');if(sr){const sd=JSON.parse(sr);document.querySelectorAll('.tag-select').forEach((s,i)=>{if(sd['s'+i])s.value=sd['s'+i];});}if(tr){const td=JSON.parse(tr);document.querySelectorAll('[contenteditable]').forEach((e,i)=>{if(td['t'+i])e.innerHTML=td['t'+i];});}}
 document.addEventListener('input',e=>{if(e.target.hasAttribute('contenteditable')||e.target.classList.contains('tag-select')||e.target.classList.contains('tdi')||e.target.classList.contains('tobs'))saveAll();});
-window.addEventListener('load',()=>{initSelects();loadTracker();loadAll();});
+window.addEventListener('load',()=>{initSelects();loadTracker();loadAll();renderHistorico();});
 </script>
 </body>
 </html>
