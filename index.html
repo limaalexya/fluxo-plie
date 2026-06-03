@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fluxo de Trabalho — Plié × Agência</title>
+<style>
+:root{--black:#000;--brown:#52423B;--nude:#C1ADA4;--nudeL:#F2EEED;--gold:#B8965C;--white:#fff;--bg:#F7F4F2;--ag:#2D2D2D;--warn:#C0392B;--ok:#27AE60;--info:#1565C0;--sh:0 2px 14px rgba(0,0,0,.09);--r:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--black)}
+.header{background:var(--black);color:var(--white);padding:24px 36px 18px;border-bottom:3px solid var(--gold)}
+.header-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.header h1{font-size:19px;letter-spacing:2px;text-transform:uppercase}
+.header h1 span{color:var(--gold)}
+.header p{color:var(--nude);font-size:11px;margin-top:4px}
+.hbadge{background:var(--brown);color:var(--nudeL);font-size:10px;padding:5px 12px;border-radius:20px;letter-spacing:1px;text-transform:uppercase}
+.tabs{display:flex;background:var(--black);padding:0 36px;gap:2px;overflow-x:auto;border-bottom:2px solid #1a1a1a}
+.tbtn{background:transparent;border:none;color:#777;padding:12px 16px;font-size:11px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;transition:all .2s;font-weight:700}
+.tbtn:hover{color:var(--nude)}.tbtn.active{color:var(--gold);border-bottom-color:var(--gold)}
+.tc{display:none;padding:32px 36px;max-width:1200px;margin:0 auto}.tc.active{display:block}
+.sec{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--brown);font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:10px}
+.sec::after{content:'';flex:1;height:1px;background:var(--nude);opacity:.35}
+[contenteditable]{cursor:text;border-radius:3px;transition:background .15s}
+[contenteditable]:hover{background:rgba(184,150,92,.06)}
+[contenteditable]:focus{outline:none;background:#fffdf5;box-shadow:0 0 0 2px rgba(184,150,92,.3)}
+.tag-select{appearance:none;-webkit-appearance:none;background:var(--nudeL);border:1px solid #ddd;border-radius:4px;padding:2px 22px 2px 8px;font-size:10px;color:#555;font-weight:600;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23999'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 5px center}
+.tag-select:focus{outline:none;border-color:var(--gold)}
+.tbox{background:var(--white);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;margin-bottom:32px;border-top:4px solid var(--gold)}
+.thead{background:#1a1a1a;color:var(--white);padding:13px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.thead-l{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gold)}
+.thead-r{display:flex;align-items:center;gap:10px}
+.thead label{font-size:11px;color:#aaa}
+.thead input[type=date]{background:#333;border:1px solid #555;color:var(--white);padding:5px 9px;border-radius:6px;font-size:11px;cursor:pointer}
+.ttbl{width:100%;border-collapse:collapse}
+.ttbl th{background:var(--nudeL);color:var(--brown);padding:9px 13px;font-size:10px;text-transform:uppercase;letter-spacing:1px;text-align:left;border-bottom:1px solid #e0d9d5}
+.ttbl td{padding:8px 13px;border-bottom:1px solid #f0eeec;font-size:12px;vertical-align:middle}
+.ttbl tr:last-child td{border-bottom:none}.ttbl tr:hover td{background:#faf8f6}
+.tstep{font-weight:700;color:var(--brown);font-size:11px;white-space:nowrap}
+.tdi{border:1px solid #ddd;border-radius:6px;padding:3px 7px;font-size:11px;color:#333;background:#faf8f6;width:120px;cursor:pointer}
+.tdi:focus{outline:none;border-color:var(--gold);background:var(--white)}
+.ts{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;padding:3px 9px;border-radius:10px;cursor:pointer;text-transform:uppercase;letter-spacing:.5px;border:none;white-space:nowrap}
+.sp{background:#f0eeec;color:#888}.sr{background:#FFF3E0;color:#E65100}.sw{background:#FFF9C4;color:#F57F17}.sd{background:#E8F5E9;color:#2E7D32}
+.tobs{border:1px solid #ddd;border-radius:5px;padding:3px 7px;font-size:11px;width:160px;background:#faf8f6}
+.tobs:focus{outline:none;border-color:var(--gold);background:var(--white)}
+.flow{display:flex;flex-direction:column}
+.fstep{display:flex;align-items:flex-start;gap:16px}
+.fcon{display:flex;flex-direction:column;align-items:center;flex-shrink:0;padding-top:4px}
+.fnum{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0;color:var(--white);background:var(--ag)}
+.fnum.p{background:var(--brown)}.fnum.a{background:var(--gold);color:#222}.fnum.w{background:var(--warn)}.fnum.s{background:var(--info)}.fnum.x{background:#777}
+.fline{width:2px;flex:1;min-height:18px;background:#ddd;margin:3px 0}
+.fcard{flex:1;background:var(--white);border-radius:var(--r);padding:14px 18px;box-shadow:var(--sh);margin-bottom:9px;border-left:4px solid var(--ag);transition:transform .15s}
+.fcard:hover{transform:translateX(3px)}
+.fcard.p{border-left-color:var(--brown)}.fcard.a{border-left-color:var(--gold)}.fcard.w{border-left-color:var(--warn);background:#fff8f7}.fcard.s{border-left-color:var(--info)}.fcard.x{border-left-color:#999}
+.fhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;flex-wrap:wrap;gap:6px}
+.ftitle{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.badges{display:flex;gap:5px;flex-wrap:wrap}
+.badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap}
+.ba{background:#2D2D2D;color:#fff}.bp{background:var(--brown);color:#fff}.bap{background:var(--gold);color:#222}.bw{background:var(--warn);color:#fff}.bs{background:var(--info);color:#fff}.bx{background:#888;color:#fff}
+.fdesc{font-size:12px;color:#444;line-height:1.6;margin-bottom:8px}
+.fmeta{display:flex;gap:12px;flex-wrap:wrap}
+.mi{display:flex;align-items:center;gap:5px;font-size:11px;color:#777}
+.tag-canal{background:var(--nudeL);border:1px solid #ddd;border-radius:4px;padding:2px 7px;font-size:10px;color:#555;font-weight:600}
+.wbox{background:#fff3f0;border:1.5px solid var(--warn);border-radius:7px;padding:8px 12px;font-size:12px;color:var(--warn);font-weight:600;margin-top:8px;display:flex;align-items:center;gap:7px}
+.ibox{background:#f0f7ff;border:1.5px solid var(--info);border-radius:7px;padding:8px 12px;font-size:12px;color:var(--info);font-weight:600;margin-top:8px;display:flex;align-items:center;gap:7px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+.sft{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--white);background:var(--brown);padding:10px 15px;border-radius:8px 8px 0 0}
+.sfc{background:var(--white);border-radius:0 0 8px 8px;box-shadow:var(--sh);overflow:hidden;margin-bottom:24px}
+.sfstep{display:flex;align-items:flex-start;gap:11px;padding:12px 15px;border-bottom:1px solid #f0eeec}
+.sfstep:last-child{border-bottom:none}
+.sfn{width:22px;height:22px;border-radius:50%;background:var(--brown);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sfn.p{background:var(--gold);color:#333}.sfn.w{background:var(--warn)}.sfn.g{background:#777}
+.sftxt strong{font-size:12px;display:block;margin-bottom:2px}
+.sftxt span{font-size:11px;color:#666;line-height:1.5;display:block}
+.who{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--brown);margin-top:3px}
+.status-bar{background:var(--nudeL);padding:10px 15px;border-bottom:1px solid #e8e3e0;font-size:12px;color:#555;line-height:1.5}
+.cgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-bottom:28px}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr}}
+.ccard{background:var(--white);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.cch{padding:14px 18px;color:var(--white);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:1px}
+.cch.c1{background:var(--black);border-bottom:3px solid var(--gold)}
+.cch.c2{background:var(--brown);border-bottom:3px solid var(--nude)}
+.cch.c3{background:#1565C0;border-bottom:3px solid #42A5F5}
+.ccb{padding:14px 18px}
+.clabel{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--gold);font-weight:700;margin-bottom:5px;margin-top:12px}
+.clabel:first-child{margin-top:0}
+.ml{list-style:none}.ml li{font-size:12px;color:#333;padding:4px 0;border-bottom:1px solid #f0eeec;display:flex;align-items:flex-start;gap:6px}.ml li:last-child{border-bottom:none}
+.mrole{font-size:10px;color:#999;font-style:italic}
+.ul{list-style:none}.ul li{font-size:12px;color:#333;padding:3px 0;display:flex;gap:6px;align-items:flex-start}
+.ul.no li{color:var(--warn)}
+.trade-block{background:var(--white);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;margin-bottom:28px;border-top:4px solid var(--brown)}
+.trade-header{background:#1a1a1a;color:var(--white);padding:13px 20px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.trade-header span{color:var(--nude);font-size:10px;font-weight:400;margin-left:10px;letter-spacing:.5px}
+.trade-body{padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:700px){.trade-body{grid-template-columns:1fr}}
+.trade-step{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid #f0eeec}
+.trade-step:last-child{border-bottom:none}
+.trade-n{width:22px;height:22px;border-radius:50%;background:var(--brown);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.trade-t{font-size:12px;color:#333;line-height:1.5}
+.trade-t strong{color:var(--brown)}
+.prazo-box{background:var(--nudeL);border-radius:var(--r);padding:16px 20px}
+.prazo-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--brown);margin-bottom:10px}
+.prazo-row{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #e0d9d5;flex-wrap:wrap}
+.prazo-row:last-child{border-bottom:none}
+.prazo-label{font-size:12px;color:#333;flex:1}
+.prazo-days{font-size:18px;font-weight:700;color:var(--brown);width:32px;text-align:center}
+.prazo-unit{font-size:10px;color:#888;text-transform:uppercase;letter-spacing:1px}
+.tboard{display:flex;gap:9px;overflow-x:auto;padding:4px 0 10px;margin-top:9px}
+.tcol{min-width:120px;background:#f0f4f8;border-radius:7px;padding:9px}
+.tctitle{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#555;margin-bottom:6px}
+.tcmini{background:#fff;border-radius:4px;padding:6px 8px;font-size:10px;color:#333;box-shadow:0 1px 3px rgba(0,0,0,.1);margin-bottom:4px;border-left:3px solid #ccc}
+.tcmini.ag{border-left-color:var(--ag)}.tcmini.pl{border-left-color:var(--brown)}.tcmini.ok{border-left-color:var(--ok)}.tcmini.lv{border-left-color:var(--gold)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px;margin-top:28px}
+.vcard{background:var(--white);border-radius:var(--r);padding:16px;box-shadow:var(--sh);text-align:center}
+.vnum{font-size:26px;font-weight:700}.vlabel{font-size:12px;color:#666;margin-top:3px}.vsub{font-size:10px;color:var(--nude);margin-top:2px}
+.pbox{background:var(--nudeL);border-radius:var(--r);padding:14px 20px;margin-bottom:24px;border-left:4px solid var(--gold)}
+.pbox-t{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--brown);margin-bottom:5px}
+.pbox-d{font-size:13px;color:#333;line-height:1.7}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-row">
+    <div><h1>PLIÉ <span>×</span> AGÊNCIA</h1><p>Documento de Fluxo de Trabalho e Responsabilidades — Junho 2025</p></div>
+    <div class="hbadge">Confidencial</div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tbtn active" onclick="showTab('midias',this)">📱 Mídias Sociais</button>
+  <button class="tbtn" onclick="showTab('mkt',this)">✨ MKT Estratégico &amp; PR</button>
+  <button class="tbtn" onclick="showTab('comercial',this)">💼 Comercial</button>
+  <button class="tbtn" onclick="showTab('comunicacao',this)">💬 Comunicação</button>
+</div>
+
+<!-- MÍDIAS SOCIAIS -->
+<div id="tab-midias" class="tc active">
+<div class="tbox">
+  <div class="thead">
+    <div class="thead-l">📅 Acompanhamento da Quinzena Atual</div>
+    <div class="thead-r">
+      <label>1º post previsto:</label>
+      <input type="date" id="fp" onchange="calcDates()">
+      <button onclick="clearTracker()" style="background:#333;border:1px solid #555;color:#aaa;padding:4px 10px;border-radius:6px;font-size:10px;cursor:pointer">Limpar</button>
+    </div>
+  </div>
+  <table class="ttbl">
+    <thead><tr><th>Etapa</th><th>Responsável</th><th>Data Prevista</th><th>Data Real</th><th>Status</th><th>Obs.</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tstep">1. Briefing da Quinzena</span></td><td style="font-size:11px;color:#555">Milena → Alexya</td><td><input type="date" class="tdi" id="p1" onchange="save()"></td><td><input type="date" class="tdi" id="r1" onchange="save()"></td><td><button class="ts sp" id="s1" onclick="cycleStatus(1)">— Pendente</button></td><td><input class="tobs" id="o1" type="text" placeholder="obs..." onchange="save()"></td></tr>
+      <tr><td><span class="tstep">2. Produção de Copy</span></td><td style="font-size:11px;color:#555">Rafa / Ana (Agência)</td><td><input type="date" class="tdi" id="p2" onchange="save()"></td><td><input type="date" class="tdi" id="r2" onchange="save()"></td><td><button class="ts sp" id="s2" onclick="cycleStatus(2)">— Pendente</button></td><td><input class="tobs" id="o2" type="text" placeholder="obs..." onchange="save()"></td></tr>
+      <tr><td><span class="tstep">3. Envio de Assets (Plié)</span></td><td style="font-size:11px;color:#555">Giovana → Carolzinha</td><td><input type="date" class="tdi" id="p3" onchange="save()"></td><td><input type="date" class="tdi" id="r3" onchange="save()"></td><td><button class="ts sp" id="s3" onclick="cycleStatus(3)">— Pendente</button></td><td><input class="tobs" id="o3" type="text" placeholder="obs..." onchange="save()"></td></tr>
+      <tr><td><span class="tstep">4. Produção de Artes</span></td><td style="font-size:11px;color:#555">Carolzinha (Agência)</td><td><input type="date" class="tdi" id="p4" onchange="save()"></td><td><input type="date" class="tdi" id="r4" onchange="save()"></td><td><button class="ts sp" id="s4" onclick="cycleStatus(4)">— Pendente</button></td><td><input class="tobs" id="o4" type="text" placeholder="obs..." onchange="save()"></td></tr>
+      <tr><td><span class="tstep">5. Link Drive → Plié</span></td><td style="font-size:11px;color:#555">Alexya → Milena</td><td><input type="date" class="tdi" id="p5" onchange="save()"></td><td><input type="date" class="tdi" id="r5" onchange="save()"></td><td><button class="ts sp" id="s5" onclick="cycleStatus(5)">— Pendente</button></td><td><input class="tobs" id="o5" type="text" placeholder="obs..." onchange="save()"></td></tr>
+      <tr><td><span class="tstep">6. Aprovação da Prog.</span></td><td style="font-size:11px;color:#555">Milena / Ana / Helo</td><td><input type="date" class="tdi" id="p6" onchange="save()"></td><td><input type="date" class="tdi" id="r6" onchange="save()"></td><td><button class="ts sp" id="s6" onclick="cycleStatus(6)">— Pendente</button></td><td><input class="tobs" id="o6" type="text" placeholder="obs..." onchange="save()"></td></tr>
+      <tr><td><span class="tstep">7. Ajustes (se houver)</span></td><td style="font-size:11px;color:#555">Carolzinha + Ana</td><td><input type="date" class="tdi" id="p7" onchange="save()"></td><td><input type="date" class="tdi" id="r7" onchange="save()"></td><td><button class="ts sp" id="s7" onclick="cycleStatus(7)">— Pendente</button></td><td><input class="tobs" id="o7" type="text" placeholder="obs..." onchange="save()"></td></tr>
+      <tr><td><span class="tstep">8. Trade recebe link</span></td><td style="font-size:11px;color:#555">Ana / Helo → Trade</td><td><input type="date" class="tdi" id="p8" onchange="save()"></td><td><input type="date" class="tdi" id="r8" onchange="save()"></td><td><button class="ts sp" id="s8" onclick="cycleStatus(8)">— Pendente</button></td><td><input class="tobs" id="o8" type="text" placeholder="obs..." onchange="save()"></td></tr>
+      <tr><td><span class="tstep">9. Agendamento MLabs</span></td><td style="font-size:11px;color:#555">Assistente de Design</td><td><input type="date" class="tdi" id="p9" onchange="save()"></td><td><input type="date" class="tdi" id="r9" onchange="save()"></td><td><button class="ts sp" id="s9" onclick="cycleStatus(9)">— Pendente</button></td><td><input class="tobs" id="o9" type="text" placeholder="obs..." onchange="save()"></td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="sec">Fluxo Quinzenal — Mídias Sociais</div>
+<div class="pbox"><div class="pbox-t">🔑 Canal Principal</div><div class="pbox-d" contenteditable>Toda comunicação flui entre <strong>Alexya (Agência)</strong> ↔ <strong>Milena (Plié)</strong>. O time interno da agência entrega para Alexya; o time interno da Plié entrega para Milena. Outros heads são plugados quando o assunto é de sua área.</div></div>
+<div class="flow">
+  <div class="fstep"><div class="fcon"><div class="fnum p">1</div><div class="fline"></div></div>
+  <div class="fcard p"><div class="fhead"><div class="ftitle" contenteditable>📅 Briefing da Quinzena</div><div class="badges"><span class="badge bp">Plié</span></div></div>
+  <div class="fdesc" contenteditable><strong>Milena</strong> envia o briefing quinzenal para <strong>Alexya</strong>: calendário de posts, campanhas, lançamentos e prioridades. O time Ana/Helo/Giovana consolida e passa para Milena, que repassa para Alexya. Quanto mais cedo, mais folgado o prazo de produção.</div>
+  <div class="fmeta"><div class="mi">👤 <span contenteditable>Milena → Alexya</span></div><div class="mi"><span class="tag-canal">WhatsApp Estratégico</span></div></div></div></div>
+
+  <div class="fstep"><div class="fcon"><div class="fnum">2</div><div class="fline"></div></div>
+  <div class="fcard"><div class="fhead"><div class="ftitle" contenteditable>✍️ Produção de Copy — 3 dias</div><div class="badges"><span class="badge ba">Agência</span></div></div>
+  <div class="fdesc" contenteditable><strong>Alexya</strong> direciona para <strong>Rafa</strong>, que orienta <strong>Ana</strong> na produção dos textos de legenda, CTAs e roteiros de stories. Prazo interno: <strong>3 dias úteis</strong>.</div>
+  <div class="fmeta"><div class="mi">👤 <span contenteditable>Alexya → Rafa → Ana</span></div><div class="mi"><span class="tag-canal">Interno Agência</span></div></div></div></div>
+
+  <div class="fstep"><div class="fcon"><div class="fnum w">3</div><div class="fline"></div></div>
+  <div class="fcard w"><div class="fhead"><div class="ftitle" contenteditable>📸 Envio de Assets</div><div class="badges"><span class="badge bp">Plié</span><span class="badge bw">⚠️ Gargalo</span></div></div>
+  <div class="fdesc" contenteditable><strong>Giovana</strong> envia os assets visuais (fotos, vídeos, artes em IA) para <strong>Carolzinha</strong>. Os assets devem chegar junto com ou logo após o briefing — o prazo de 3 dias da designer começa no recebimento.</div>
+  <div class="fmeta"><div class="mi">👤 <span contenteditable>Giovana (Plié) → Carolzinha</span></div><div class="mi"><span class="tag-canal">Google Drive</span></div></div>
+  <div class="wbox">⛔ SEM ASSETS = SEM ARTES. Envio é responsabilidade da Plié.</div></div></div>
+
+  <div class="fstep"><div class="fcon"><div class="fnum">4</div><div class="fline"></div></div>
+  <div class="fcard"><div class="fhead"><div class="ftitle" contenteditable>🎨 Produção de Artes — 3 dias</div><div class="badges"><span class="badge ba">Agência</span></div></div>
+  <div class="fdesc" contenteditable><strong>Carolzinha</strong> cria todos os posts, reels e stories em cima dos assets recebidos. Prazo: <strong>3 dias úteis</strong>. Alexya revisa internamente antes do envio.</div>
+  <div class="fmeta"><div class="mi">👤 <span contenteditable>Carolzinha → Alexya</span></div><div class="mi"><span class="tag-canal">Adobe / Canva / CapCut</span></div></div></div></div>
+
+  <div class="fstep"><div class="fcon"><div class="fnum">5</div><div class="fline"></div></div>
+  <div class="fcard"><div class="fhead"><div class="ftitle" contenteditable>📤 Link do Drive com a Programação Completa</div><div class="badges"><span class="badge ba">Agência</span></div></div>
+  <div class="fdesc" contenteditable><strong>Alexya</strong> envia para <strong>Milena</strong> o link do Drive com artes, legendas, ordem de publicação e datas. Entrega com <strong>mínimo 4 dias úteis</strong> de antecedência do 1º post. Link registrado no Trello.</div>
+  <div class="fmeta"><div class="mi">👤 <span contenteditable>Alexya → Milena</span></div><div class="mi">⏱️ <span contenteditable>Mín. 4 dias úteis antes do 1º post</span></div><div class="mi"><span class="tag-canal">Google Drive</span></div><div class="mi"><span class="tag-canal">Trello</span></div><div class="mi"><span class="tag-canal">WhatsApp Operacional</span></div></div></div></div>
+
+  <div class="fstep"><div class="fcon"><div class="fnum a">6</div><div class="fline"></div></div>
+  <div class="fcard a"><div class="fhead"><div class="ftitle" contenteditable>✅ Aprovação da Programação</div><div class="badges"><span class="badge bap">Aprovação Plié</span></div></div>
+  <div class="fdesc" contenteditable><strong>Milena</strong> revisa e aprova (ou aponta ajustes) com base no feedback do time interno — Ana e Helo levantam pontos e passam para Milena decidir. Milena retorna para Alexya com a decisão final.</div>
+  <div class="fmeta"><div class="mi">👤 <span contenteditable>Milena → Alexya</span></div><div class="mi"><span class="tag-canal">WhatsApp Operacional</span></div><div class="mi"><span class="tag-canal">Trello</span></div></div></div></div>
+
+  <div class="fstep"><div class="fcon"><div class="fnum">7</div><div class="fline"></div></div>
+  <div class="fcard"><div class="fhead"><div class="ftitle" contenteditable>🔄 Ajustes (se solicitado) — 1 a 2 dias</div><div class="badges"><span class="badge ba">Agência</span></div></div>
+  <div class="fdesc" contenteditable><strong>Alexya</strong> repassa ajustes para <strong>Carolzinha</strong> e/ou <strong>Ana</strong>. Prazo: <strong>1 a 2 dias úteis</strong>. Máx. 1 rodada inclusa no escopo.</div>
+  <div class="fmeta"><div class="mi">👤 <span contenteditable>Alexya → Carolzinha / Ana</span></div><div class="mi">⏱️ <span contenteditable>1 a 2 dias úteis</span></div></div></div></div>
+
+  <div class="fstep"><div class="fcon"><div class="fnum s">8</div><div class="fline"></div></div>
+  <div class="fcard s"><div class="fhead"><div class="ftitle" contenteditable>🔗 Trade recebe o link (Plié interno)</div><div class="badges"><span class="badge bp">Plié</span></div></div>
+  <div class="fdesc" contenteditable>Após aprovação final por Milena, <strong>Ana e/ou Helo</strong> encaminham o link da programação aprovada para a equipe de trade. Distribuição interna é responsabilidade exclusiva da Plié.</div>
+  <div class="fmeta"><div class="mi">👤 <span contenteditable>Ana / Helo → Trade (interno Plié)</span></div><div class="mi"><span class="tag-canal">WhatsApp Trade (Plié interno)</span></div></div></div></div>
+
+  <div class="fstep"><div class="fcon"><div class="fnum">9</div><div class="fline"></div></div>
+  <div class="fcard"><div class="fhead"><div class="ftitle" contenteditable>🗓️ Agendamento no MLabs</div><div class="badges"><span class="badge ba">Agência</span></div></div>
+  <div class="fdesc" contenteditable><strong>Assistente de Design (interno da agência)</strong> agenda toda a programação aprovada no <strong>MLabs</strong>, nos horários de pico da audiência Plié.</div>
+  <div class="fmeta"><div class="mi">👤 <span contenteditable>Assistente de Design</span></div><div class="mi"><span class="tag-canal">MLabs</span></div></div></div></div>
+
+  <div class="fstep"><div class="fcon"><div class="fnum x">10</div><div class="fline"></div></div>
+  <div class="fcard x"><div class="fhead"><div class="ftitle" contenteditable>🚀 Publicação Automática</div><div class="badges"><span class="badge bx">Automático</span></div></div>
+  <div class="fdesc" contenteditable>Conteúdo vai ao ar automaticamente nos horários agendados. Agência monitora engajamento no D+1.</div>
+  <div class="fmeta"><div class="mi"><span class="tag-canal">MLabs</span></div><div class="mi"><span class="tag-canal">Instagram</span></div><div class="mi"><span class="tag-canal">TikTok</span></div></div></div></div>
+
+  <div class="fstep"><div class="fcon"><div class="fnum" style="opacity:1">11</div><div class="fline" style="opacity:0"></div></div>
+  <div class="fcard"><div class="fhead"><div class="ftitle" contenteditable>📊 Relatório Mensal — 1× por mês</div><div class="badges"><span class="badge ba">Agência</span></div></div>
+  <div class="fdesc" contenteditable><strong>Ana + Rafa</strong> extraem métricas via <strong>MLabs</strong> e produzem o relatório mensal. <strong>Alexya</strong> consolida e entrega para <strong>Milena</strong>.</div>
+  <div class="fmeta"><div class="mi">👤 <span contenteditable>Ana + Rafa → Alexya → Milena</span></div><div class="mi">📅 <span contenteditable>Último dia útil do mês</span></div><div class="mi"><span class="tag-canal">MLabs</span></div><div class="mi"><span class="tag-canal">Google Drive</span></div></div></div></div>
+</div>
+<div class="vgrid">
+  <div class="vcard" style="border-top:3px solid var(--black)"><div class="vnum" style="color:var(--black)">7</div><div class="vlabel">Posts Feed/semana</div><div class="vsub">14 por quinzena · 28/mês</div></div>
+  <div class="vcard" style="border-top:3px solid var(--brown)"><div class="vnum" style="color:var(--brown)">21</div><div class="vlabel">Stories/semana</div><div class="vsub">42 por quinzena · 84/mês</div></div>
+  <div class="vcard" style="border-top:3px solid var(--gold)"><div class="vnum" style="color:var(--gold)">4</div><div class="vlabel">Vídeos TikTok/mês</div><div class="vsub">Plié grava · Agência edita</div></div>
+  <div class="vcard" style="border-top:3px solid var(--info)"><div class="vnum" style="color:var(--info);font-size:16px">Collabs</div><div class="vlabel">Plié Sports</div><div class="vsub">Conforme calendário</div></div>
+</div>
+</div>
+
+<!-- MKT ESTRATÉGICO -->
+<div id="tab-mkt" class="tc">
+<div class="sec">MKT Estratégico, Influenciadoras &amp; PR</div>
+<div class="pbox"><div class="pbox-t">🔑 Canal Principal</div><div class="pbox-d" contenteditable><strong>Alexya ↔ Milena</strong> — Francisco (influenciadoras) e Keyla/Matheus (PR) são plugados nas entregas de suas áreas.</div></div>
+<div class="two">
+  <div>
+    <div class="sft">👩‍💼 Influenciadoras &amp; UGCs</div>
+    <div class="sfc">
+      <div class="status-bar">📌 <strong>Status atual:</strong> Mapeamento semestral concluído. <strong>Aguardando aprovação da Plié e análise dos media kits.</strong> Após aprovação, fluxo passa a ser mensal.</div>
+      <div class="sfstep"><div class="sfn g">S</div><div class="sftxt"><strong contenteditable>Mapeamento Semestral do Squad</strong><span contenteditable>Francisco analisa perfis e apresenta 2 opções de squad. (Realizado — próxima rodada em 6 meses)</span><div class="who">👥 Francisco → Alexya → Milena / Marilene &nbsp;·&nbsp; <span class="tag-canal">Apresentação / Slides</span></div></div></div>
+      <div class="sfstep"><div class="sfn p">✓</div><div class="sftxt"><strong contenteditable>✅ Aprovação do Squad + Media Kits</strong><span contenteditable>Milena consolida e aprova o squad. Marilene envolvida quando necessário.</span><div class="who">👥 Milena (/ Marilene) → Alexya / Francisco &nbsp;·&nbsp; <span class="tag-canal">WhatsApp Estratégico</span></div></div></div>
+      <div style="background:#f0eeec;padding:7px 15px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--brown)">↓ Fluxo mensal após aprovação</div>
+      <div class="sfstep"><div class="sfn">1</div><div class="sftxt"><strong contenteditable>Briefing Mensal das Influenciadoras</strong><span contenteditable>Francisco elabora o briefing criativo. Alexya revisa e encaminha para Milena aprovar.</span><div class="who">👥 Francisco → Alexya → Milena &nbsp;·&nbsp; <span class="tag-canal">Google Drive</span></div></div></div>
+      <div class="sfstep"><div class="sfn p">2</div><div class="sftxt"><strong contenteditable>✅ Plié Aprova o Briefing</strong><span contenteditable>Milena aprova antes de qualquer contato com a influenciadora.</span><div class="who">👥 Milena → Alexya / Francisco &nbsp;·&nbsp; <span class="tag-canal">WhatsApp Estratégico</span></div></div></div>
+      <div class="sfstep"><div class="sfn">3</div><div class="sftxt"><strong contenteditable>Envio do Briefing à Influenciadora</strong><span contenteditable>Francisco envia o briefing aprovado e alinha datas e entregas.</span><div class="who">👥 Francisco (Agência)</div></div></div>
+      <div class="sfstep"><div class="sfn p">4</div><div class="sftxt"><strong contenteditable>Envio do Produto / Ativação</strong><span contenteditable>Plié realiza o envio conforme o briefing aprovado. Custo de produto e logística por conta da Plié.</span><div class="who">👥 Ana / Helo (Plié) — coordenado com Francisco</div></div></div>
+      <div class="sfstep"><div class="sfn p">5</div><div class="sftxt"><strong contenteditable>✅ Plié Aprova o Conteúdo</strong><span contenteditable>Antes da publicação, influenciadora submete o conteúdo. Milena aprova ou solicita ajuste.</span><div class="who">👥 Milena / Ana (Plié)</div></div></div>
+      <div class="sfstep" style="border-bottom:none"><div class="sfn">6</div><div class="sftxt"><strong contenteditable>Métricas + Relatório com Análise Primária</strong><span contenteditable>Francisco coleta métricas, salva UGC e entrega relatório. Suporte via Sprout para análise de nomes adicionais que a Plié traga — sem briefing/acompanhamento.</span><div class="who">👥 Francisco → Alexya → Milena &nbsp;·&nbsp; <span class="tag-canal">Google Drive</span> &nbsp; <span class="tag-canal">Sprout</span></div></div></div>
+    </div>
+  </div>
+  <div>
+    <div class="sft">📰 Assessoria de Imprensa (PR)</div>
+    <div class="sfc">
+      <div class="sfstep"><div class="sfn p">0</div><div class="sftxt"><strong contenteditable>Briefing da Marca (Plié) — Dia 1</strong><span contenteditable>Milena informa: lançamento, evento, ação interna ou pauta prioritária. Sem isso, agência sugere pautas.</span><div class="who">👥 Milena → Alexya / Keyla &nbsp;·&nbsp; <span class="tag-canal">WhatsApp Estratégico</span></div></div></div>
+      <div class="sfstep"><div class="sfn">1</div><div class="sftxt"><strong contenteditable>Estratégia Mensal de Pautas</strong><span contenteditable>Keyla elabora estratégia baseada no briefing da marca. Alexya revisa e consolida.</span><div class="who">👥 Keyla → Alexya → Milena &nbsp;·&nbsp; <span class="tag-canal">Google Drive</span></div></div></div>
+      <div class="sfstep"><div class="sfn p">2</div><div class="sftxt"><strong contenteditable>✅ Aprovação das Pautas</strong><span contenteditable>Milena aprova as pautas antes da produção do release.</span><div class="who">👥 Milena → Alexya / Keyla &nbsp;·&nbsp; <span class="tag-canal">WhatsApp Estratégico</span></div></div></div>
+      <div class="sfstep"><div class="sfn">3</div><div class="sftxt"><strong contenteditable>Produção do Release (1/mês)</strong><span contenteditable>Matheus redige sob orientação de Keyla.</span><div class="who">👥 Matheus + Keyla &nbsp;·&nbsp; <span class="tag-canal">Google Drive</span></div></div></div>
+      <div class="sfstep"><div class="sfn p">4</div><div class="sftxt"><strong contenteditable>✅ Plié Revisa e Aprova</strong><span contenteditable>Milena revisa o texto antes do envio para a imprensa.</span><div class="who">👥 Milena → Alexya / Keyla &nbsp;·&nbsp; <span class="tag-canal">WhatsApp Estratégico</span></div></div></div>
+      <div class="sfstep"><div class="sfn">5</div><div class="sftxt"><strong contenteditable>Envio para Imprensa T1 e T2</strong><span contenteditable>T1: Vogue, Elle, Marie Claire, Glamour, Bazaar. T2: portais digitais de moda e lifestyle.</span><div class="who">👥 Keyla + Matheus &nbsp;·&nbsp; <span class="tag-canal">Email</span></div></div></div>
+      <div class="sfstep" style="border-bottom:none"><div class="sfn">6</div><div class="sftxt"><strong contenteditable>Clipping + Relatório Mensal</strong><span contenteditable>Veiculações, alcance estimado e AVE. Keyla → Alexya → Milena.</span><div class="who">👥 Keyla → Alexya → Milena &nbsp;·&nbsp; <span class="tag-canal">Google Drive</span> &nbsp; <span class="tag-canal">Trello</span></div></div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- COMERCIAL -->
+<div id="tab-comercial" class="tc">
+<div class="sec">Estratégia Comercial — Ativações On &amp; Off</div>
+<div class="pbox"><div class="pbox-t">🔑 Canal Principal</div><div class="pbox-d" contenteditable><strong>Alexya ↔ Milena</strong>. Ton e Marilene são envolvidos apenas em aprovações estratégicas e de orçamento.</div></div>
+<div class="flow">
+  <div class="fstep"><div class="fcon"><div class="fnum">1</div><div class="fline"></div></div>
+  <div class="fcard"><div class="fhead"><div class="ftitle" contenteditable>🔍 Identificação de Oportunidade</div><span class="badge ba">Agência</span></div>
+  <div class="fdesc" contenteditable>Alexya mapeia oportunidades mensais: lojas parceiras, eventos, collabs, drops, espaços estratégicos (pilates, spas, hotéis boutique).</div>
+  <div class="fmeta"><div class="mi">👤 <span contenteditable>Alexya → Milena</span></div><div class="mi"><span class="tag-canal">Apresentação / Slides</span></div></div></div></div>
+
+  <div class="fstep"><div class="fcon"><div class="fnum a">2</div><div class="fline"></div></div>
+  <div class="fcard a"><div class="fhead"><div class="ftitle" contenteditable>✅ Aprovação do Conceito</div><span class="badge bap">Aprovação Plié</span></div>
+  <div class="fdesc" contenteditable><strong>Milena</strong> aprova ou solicita ajuste. <strong>Marilene</strong> envolvida quando há orçamento. <strong>Ton</strong> em aprovações criativas.</div>
+  <div class="fmeta"><div class="mi">👤 <span contenteditable>Milena → Alexya</span></div><div class="mi"><span class="tag-canal">WhatsApp Estratégico</span></div></div></div></div>
+
+  <div class="fstep"><div class="fcon"><div class="fnum">3</div><div class="fline"></div></div>
+  <div class="fcard"><div class="fhead"><div class="ftitle" contenteditable>📋 Briefing Detalhado</div><span class="badge ba">Agência</span></div>
+  <div class="fdesc" contenteditable>Alexya elabora o briefing completo: objetivos, público, canais, materiais e cronograma. Milena valida.</div>
+  <div class="fmeta"><div class="mi">👤 <span contenteditable>Alexya → Milena (valida)</span></div><div class="mi"><span class="tag-canal">Google Drive</span></div></div></div></div>
+
+  <div class="fstep"><div class="fcon"><div class="fnum p">4</div><div class="fline"></div></div>
+  <div class="fcard p"><div class="fhead"><div class="ftitle" contenteditable>⚙️ Execução e Produção de Materiais</div><span class="badge bp">Plié</span></div>
+  <div class="fdesc" contenteditable>A produção de materiais para eventos e ativações é realizada pela <strong>equipe interna da Plié</strong> (Ana, Helo, Giovana / Ton). Agência fornece briefing e diretrizes; execução é da Plié.</div>
+  <div class="fmeta"><div class="mi">👤 <span contenteditable>Ana / Helo / Giovana / Ton (Plié)</span></div></div></div></div>
+
+  <div class="fstep"><div class="fcon"><div class="fnum a">5</div><div class="fline"></div></div>
+  <div class="fcard a"><div class="fhead"><div class="ftitle" contenteditable>✅ Aprovação Final</div><span class="badge bap">Aprovação Plié</span></div>
+  <div class="fdesc" contenteditable><strong>Milena</strong> revisa os materiais finais. Para ações maiores, <strong>Marilene ou Ton</strong> são envolvidos. Sem aprovação = ação não acontece.</div>
+  <div class="fmeta"><div class="mi">👤 <span contenteditable>Milena → Alexya</span></div><div class="mi"><span class="tag-canal">WhatsApp Estratégico</span></div></div></div></div>
+
+  <div class="fstep"><div class="fcon"><div class="fnum p" style="opacity:1">6</div><div class="fline" style="opacity:0"></div></div>
+  <div class="fcard p"><div class="fhead"><div class="ftitle" contenteditable>🎯 Ativação</div><span class="badge bp">Agência + Plié</span></div>
+  <div class="fdesc" contenteditable>Execução da ação. Agência: suporte estratégico e de comunicação. Plié: operação e presença física.</div>
+  <div class="fmeta"><div class="mi">👤 <span contenteditable>Alexya (Agência) + Milena / Ana / Helo (Plié)</span></div></div></div></div>
+</div>
+</div>
+
+<!-- COMUNICAÇÃO -->
+<div id="tab-comunicacao" class="tc">
+<div class="sec">Organização dos Canais de Comunicação</div>
+<div class="pbox"><div class="pbox-t">🔑 Princípio Central</div><div class="pbox-d" contenteditable>Comunicação concentrada em <strong>Alexya (Agência) ↔ Milena (Plié)</strong>. O time interno de cada lado consolida e passa para sua responsável. Heads (Francisco, Keyla, Rafa) são plugados quando necessário.</div></div>
+
+<div class="sec">Prazos Internos da Agência</div>
+<div class="prazo-box" style="margin-bottom:28px">
+  <div class="prazo-title">⏱️ Prazos de Produção — Programação Quinzenal</div>
+  <div class="prazo-row"><div class="prazo-days" contenteditable>3</div><div class="prazo-unit">dias</div><div class="prazo-label" contenteditable><strong>Produção de Copy</strong> — Rafa orienta Ana na criação de textos, legendas e roteiros de stories</div></div>
+  <div class="prazo-row"><div class="prazo-days" contenteditable>3</div><div class="prazo-unit">dias</div><div class="prazo-label" contenteditable><strong>Produção de Artes</strong> — Carolzinha cria todos os posts, reels e stories (após receber os assets)</div></div>
+  <div class="prazo-row"><div class="prazo-days" contenteditable>1–2</div><div class="prazo-unit">dias</div><div class="prazo-label" contenteditable><strong>Ajustes</strong> — aplicação de correções (máx. 1 rodada inclusa no escopo)</div></div>
+  <div class="prazo-row" style="border-bottom:none"><div class="prazo-days" style="font-size:13px;color:var(--brown)" contenteditable>4</div><div class="prazo-unit">d.u.</div><div class="prazo-label" contenteditable><strong>Antecedência mínima de entrega</strong> — link entregue para a Plié pelo menos 4 dias úteis antes do 1º post</div></div>
+</div>
+
+<div class="sec">Canais de Comunicação</div>
+<div class="cgrid">
+  <div class="ccard">
+    <div class="cch c1">💬 WhatsApp Estratégico<div style="font-size:10px;font-weight:400;margin-top:3px;color:var(--nude)">Decisões, briefings e aprovações</div></div>
+    <div class="ccb">
+      <div class="clabel">👥 Membros Fixos</div>
+      <ul class="ml">
+        <li>🏢 <div><strong contenteditable>Alexya</strong> <span class="mrole">Head Planejamento/Atendimento</span></div></li>
+        <li>🌸 <div><strong contenteditable>Milena</strong> <span class="mrole">Gerente de Marketing — Plié</span></div></li>
+      </ul>
+      <div class="clabel">➕ Plugados quando necessário</div>
+      <ul class="ml">
+        <li>🏢 <span contenteditable>Francisco, Keyla, Rafa — por área</span></li>
+        <li>🌸 <strong contenteditable>Marilene</strong> <span class="mrole">— aprovações estratégicas / orçamento</span></li>
+        <li>🌸 <strong contenteditable>Ton</strong> <span class="mrole">— aprovações criativas / comercial</span></li>
+      </ul>
+      <div class="clabel">✅ Usar para</div>
+      <ul class="ul"><li>✅ <span contenteditable>Briefings mensais e de campanha</span></li><li>✅ <span contenteditable>Aprovações estratégicas</span></li><li>✅ <span contenteditable>Decisões sobre influenciadoras e PR</span></li><li>✅ <span contenteditable>Alinhamentos de escopo ou prazo</span></li></ul>
+      <div class="clabel">🚫 NÃO usar para</div>
+      <ul class="ul no"><li>❌ <span contenteditable>Links de conteúdo / aprovação de posts</span></li><li>❌ <span contenteditable>Dúvidas operacionais do dia a dia</span></li></ul>
+    </div>
+  </div>
+  <div class="ccard">
+    <div class="cch c2">💬 WhatsApp Operacional<div style="font-size:10px;font-weight:400;margin-top:3px;color:var(--nudeL)">Operação diária de conteúdo</div></div>
+    <div class="ccb">
+      <div class="clabel">👥 Membros</div>
+      <ul class="ml">
+        <li>🏢 <strong contenteditable>Alexya</strong> <span class="mrole">Atendimento</span></li>
+        <li>🏢 <strong contenteditable>Rafa</strong> <span class="mrole">Head Conteúdo</span></li>
+        <li>🏢 <strong contenteditable>Ana</strong> <span class="mrole">Social Media/Copy</span></li>
+        <li>🏢 <strong contenteditable>Carolzinha</strong> <span class="mrole">Designer</span></li>
+        <li>🌸 <strong contenteditable>Milena</strong> <span class="mrole">Gerente Mkt</span></li>
+        <li>🌸 <strong contenteditable>Ana</strong> <span class="mrole">Analista Mkt</span></li>
+        <li>🌸 <strong contenteditable>Helo</strong> <span class="mrole">Analista Mkt</span></li>
+        <li>🌸 <strong contenteditable>Giovana</strong> <span class="mrole">Designer / Assets</span></li>
+      </ul>
+      <div class="clabel">✅ Usar para</div>
+      <ul class="ul"><li>✅ <span contenteditable>Link do Drive com programação</span></li><li>✅ <span contenteditable>Envio de assets (Giovana)</span></li><li>✅ <span contenteditable>Aprovação quinzenal de conteúdo</span></li><li>✅ <span contenteditable>Ajustes rápidos de arte ou legenda</span></li></ul>
+      <div class="clabel">🚫 NÃO usar para</div>
+      <ul class="ul no"><li>❌ <span contenteditable>Decisões estratégicas</span></li><li>❌ <span contenteditable>Briefings de campanha ou escopo</span></li></ul>
+    </div>
+  </div>
+  <div class="ccard">
+    <div class="cch c3">📋 Trello — Central de Conteúdo<div style="font-size:10px;font-weight:400;margin-top:3px;color:#90CAF9">Links, entregas e histórico</div></div>
+    <div class="ccb">
+      <div class="clabel">👥 Quem acessa</div>
+      <ul class="ml">
+        <li>🏢 <span contenteditable>Agência — sobe todos os links</span></li>
+        <li>🌸 <span contenteditable>Milena / Ana / Helo — aprovam</span></li>
+        <li>📦 <span contenteditable>Trade Plié — visualiza programações aprovadas</span></li>
+      </ul>
+      <div class="clabel">📌 Colunas</div>
+      <div class="tboard">
+        <div class="tcol"><div class="tctitle">🗒️ A Fazer</div><div class="tcmini ag">Quinz. 2 — Copy</div></div>
+        <div class="tcol"><div class="tctitle">⚙️ Produção</div><div class="tcmini ag">Quinz. 2 — Artes</div></div>
+        <div class="tcol"><div class="tctitle">⏳ Aguard. Apr.</div><div class="tcmini pl">Quinz. 1</div></div>
+        <div class="tcol"><div class="tctitle">✅ Aprovado</div><div class="tcmini ok">Quinz. ant.</div></div>
+        <div class="tcol"><div class="tctitle">🚀 Publicado</div><div class="tcmini lv">Ant. ✓</div></div>
+      </div>
+      <div class="clabel">✅ Usar para</div>
+      <ul class="ul"><li>✅ <span contenteditable>Links das programações quinzenais</span></li><li>✅ <span contenteditable>Links de relatórios e clippings</span></li><li>✅ <span contenteditable>Histórico de conteúdo publicado</span></li></ul>
+    </div>
+  </div>
+</div>
+
+<div class="sec">Para o Trade — Como Acessar a Programação</div>
+<div class="trade-block">
+  <div class="trade-header">📦 Trade — Acesso à Programação Aprovada <span>Link disponível no Trello assim que Milena/Ana/Helo aprovarem</span></div>
+  <div class="trade-body">
+    <div>
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--brown);margin-bottom:10px">Como funciona</div>
+      <div class="trade-step"><div class="trade-n">1</div><div class="trade-t" contenteditable>Agência sobe o link no <strong>Trello</strong> (coluna "Aguardando Aprovação")</div></div>
+      <div class="trade-step"><div class="trade-n">2</div><div class="trade-t" contenteditable><strong>Milena</strong> (com input de Ana/Helo) aprova — link move para <strong>"Aprovado"</strong></div></div>
+      <div class="trade-step"><div class="trade-n">3</div><div class="trade-t" contenteditable><strong>Ana ou Helo</strong> encaminham o link para o grupo de trade</div></div>
+      <div class="trade-step" style="border-bottom:none"><div class="trade-n">4</div><div class="trade-t" contenteditable>Link disponível com <strong>mínimo 2 dias úteis antes do 1º post</strong></div></div>
+    </div>
+    <div>
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--brown);margin-bottom:10px">Regras para o Trade</div>
+      <div class="trade-step"><div class="trade-n" style="background:var(--warn)">!</div><div class="trade-t" contenteditable>Solicitações de ajuste passam por <strong>Ana ou Helo → Milena</strong>. Não acionar a agência diretamente.</div></div>
+      <div class="trade-step"><div class="trade-n" style="background:var(--warn)">!</div><div class="trade-t" contenteditable>A programação no link é a versão final aprovada. Evitar solicitar alterações após agendamento.</div></div>
+      <div class="trade-step" style="border-bottom:none"><div class="trade-n" style="background:var(--ok)">✓</div><div class="trade-t" contenteditable>Dúvidas sobre o conteúdo? Falar com <strong>Ana ou Helo</strong>, que acionam Milena se necessário.</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+const CANAIS=['Google Drive','Trello','WhatsApp Estratégico','WhatsApp Operacional','WhatsApp Trade (Plié interno)','MLabs','Sprout','Email','Instagram','TikTok','Adobe / Canva / CapCut','Apresentação / Slides','Interno Agência','Reunião / Google Meet'];
+function showTab(id,btn){document.querySelectorAll('.tc').forEach(e=>e.classList.remove('active'));document.querySelectorAll('.tbtn').forEach(e=>e.classList.remove('active'));document.getElementById('tab-'+id).classList.add('active');btn.classList.add('active');}
+function initSelects(){document.querySelectorAll('.tag-canal').forEach(span=>{const cur=span.textContent.trim();const sel=document.createElement('select');sel.className='tag-select';CANAIS.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;if(c===cur)o.selected=true;sel.appendChild(o);});sel.addEventListener('change',saveAll);span.parentNode.replaceChild(sel,span);});}
+const SC=[['sp','— Pendente'],['sr','⚙️ Em Andamento'],['sw','⏳ Aguardando'],['sd','✅ Concluído']];
+function cycleStatus(n){const b=document.getElementById('s'+n);const i=SC.findIndex(s=>b.classList.contains(s[0]));const nx=(i+1)%SC.length;SC.forEach(s=>b.classList.remove(s[0]));b.classList.add(SC[nx][0]);b.textContent=SC[nx][1];save();}
+function addBD(d,n){let r=new Date(d);let a=0;while(a<n){r.setDate(r.getDate()+1);const w=r.getDay();if(w&&w!==6)a++;}return r;}
+function subBD(d,n){let r=new Date(d);let s=0;while(s<n){r.setDate(r.getDate()-1);const w=r.getDay();if(w&&w!==6)s++;}return r;}
+function fmt(d){return d.toISOString().split('T')[0];}
+function calcDates(){const fp=document.getElementById('fp').value;if(!fp)return;const f=new Date(fp+'T12:00:00');const d5=subBD(f,4);const d4s=subBD(d5,3);const d3=subBD(d4s,1);const d2=subBD(d4s,1);const d1=subBD(d2,1);const d6=addBD(d5,1);const d7=addBD(d6,1);const d8=addBD(d6,0);const d9=addBD(d8,1);[d1,d2,d3,d4s,d5,d6,d7,d8,d9].forEach((dt,i)=>{const el=document.getElementById('p'+(i+1));if(el&&!el.value)el.value=fmt(dt);});save();}
+function save(){const d={fp:document.getElementById('fp').value};for(let i=1;i<=9;i++){const p=document.getElementById('p'+i),r=document.getElementById('r'+i),o=document.getElementById('o'+i),s=document.getElementById('s'+i);d['t'+i]={p:p?p.value:'',r:r?r.value:'',o:o?o.value:'',sc:s?s.className:'',st:s?s.textContent:''};}localStorage.setItem('plie_tr',JSON.stringify(d));}
+function loadTracker(){const raw=localStorage.getItem('plie_tr');if(!raw)return;try{const d=JSON.parse(raw);if(d.fp)document.getElementById('fp').value=d.fp;for(let i=1;i<=9;i++){if(!d['t'+i])continue;const p=document.getElementById('p'+i),r=document.getElementById('r'+i),o=document.getElementById('o'+i),s=document.getElementById('s'+i);if(p)p.value=d['t'+i].p||'';if(r)r.value=d['t'+i].r||'';if(o)o.value=d['t'+i].o||'';if(s&&d['t'+i].sc){s.className=d['t'+i].sc;s.textContent=d['t'+i].st||'— Pendente';}}}catch(e){}}
+function clearTracker(){if(!confirm('Limpar dados da quinzena atual?'))return;for(let i=1;i<=9;i++){const p=document.getElementById('p'+i),r=document.getElementById('r'+i),o=document.getElementById('o'+i),s=document.getElementById('s'+i);if(p)p.value='';if(r)r.value='';if(o)o.value='';if(s){s.className='ts sp';s.textContent='— Pendente';}}document.getElementById('fp').value='';localStorage.removeItem('plie_tr');}
+function saveAll(){const sels={};document.querySelectorAll('.tag-select').forEach((s,i)=>{sels['s'+i]=s.value;});const txts={};document.querySelectorAll('[contenteditable]').forEach((e,i)=>{txts['t'+i]=e.innerHTML;});localStorage.setItem('plie_sel',JSON.stringify(sels));localStorage.setItem('plie_txt',JSON.stringify(txts));}
+function loadAll(){const sr=localStorage.getItem('plie_sel');const tr=localStorage.getItem('plie_txt');if(sr){const sd=JSON.parse(sr);document.querySelectorAll('.tag-select').forEach((s,i)=>{if(sd['s'+i])s.value=sd['s'+i];});}if(tr){const td=JSON.parse(tr);document.querySelectorAll('[contenteditable]').forEach((e,i)=>{if(td['t'+i])e.innerHTML=td['t'+i];});}}
+document.addEventListener('input',e=>{if(e.target.hasAttribute('contenteditable')||e.target.classList.contains('tag-select')||e.target.classList.contains('tdi')||e.target.classList.contains('tobs'))saveAll();});
+window.addEventListener('load',()=>{initSelects();loadTracker();loadAll();});
+</script>
+</body>
+</html>
